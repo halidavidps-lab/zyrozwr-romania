@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="ro"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Zyrozwr Roleplay — server FiveM de roleplay din România</title>
+<link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Barlow+Condensed:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0810;--card:#150e24;--line:#33205a;--txt:#f1ebfa;--mut:#a597c4;--p:#8b3dff;--p2:#b57bff;--glow:rgba(139,61,255,.4);color-scheme:dark;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*{box-sizing:border-box;margin:0}html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--txt);font:16px/1.6 system-ui,sans-serif;overflow-x:hidden}
+a{color:inherit;text-decoration:none}em{font:italic 400 1em Georgia,serif;color:var(--p2)}
+.c{font-family:'Barlow Condensed',sans-serif;text-transform:uppercase}
+header{position:fixed;top:0;left:0;right:0;z-index:50;padding-top:env(safe-area-inset-top,0px);background:linear-gradient(#0a0810cc,transparent)}
+nav{display:flex;align-items:center;justify-content:space-between;height:70px;padding:0 32px}
+.logo{font:700 28px 'Barlow Condensed';letter-spacing:3px;display:flex;gap:10px;align-items:center}
+.logo i{width:30px;height:18px;border:2px solid var(--p2);border-radius:50% 0;position:relative}.logo i:after{content:"";position:absolute;inset:3px 9px;background:var(--p2);border-radius:50%}
+.links{display:flex;gap:34px;font:600 19px 'Barlow Condensed';letter-spacing:1.5px;color:#d6cce8}.links a:hover{color:var(--p2)}
+.btn{display:inline-block;background:linear-gradient(#7a2df0,#4a16a8);border:1px solid var(--p2);padding:11px 26px;font:600 17px 'Barlow Condensed';letter-spacing:1.5px;text-transform:uppercase;box-shadow:0 0 22px var(--glow);cursor:pointer;color:#fff}
+.btn:hover{filter:brightness(1.2)}.btn.o{background:none;box-shadow:none}
+/* hero */
+#hero{height:380vh;position:relative}
+.st{position:sticky;top:0;height:100vh;overflow:hidden}
+#scene{position:absolute;inset:0;background:linear-gradient(#0d0820,#2a1450 55%,#120a22 56%,#07050c)}
+#scene svg{position:absolute;inset:0;width:100%;height:100%}
+.mask{position:absolute;inset:0;background:#000;mix-blend-mode:multiply;display:grid;place-items:center}
+.big{font:400 14.5vw/1 'Archivo Black',Impact,sans-serif;white-space:nowrap;will-change:transform}
+.mask .big{color:#fff}
+.ol{position:absolute;inset:0;display:grid;place-items:center;pointer-events:none}
+.ol .big{color:transparent;-webkit-text-stroke:2px var(--p2)}
+.hc{position:absolute;left:0;right:0;top:62%;text-align:center}
+.hc p{font:700 30px 'Barlow Condensed';letter-spacing:3px;text-transform:uppercase;margin-bottom:22px}
+.row{display:flex;gap:30px;justify-content:center;align-items:center;flex-wrap:wrap}
+.ip{font:600 18px 'Barlow Condensed';letter-spacing:1.5px;color:var(--mut);text-transform:uppercase}.ip b{color:var(--p2);font-size:20px;text-transform:none}.ip button{background:none;border:0;color:var(--mut);font:inherit;cursor:pointer;margin-left:8px}
+.sc{position:absolute;bottom:22px;left:0;right:0;text-align:center;font:600 13px 'Barlow Condensed';letter-spacing:2px;color:var(--mut);text-transform:uppercase}.sc span{display:block;width:1px;height:40px;margin:8px auto 0;background:linear-gradient(#fff,transparent)}
+#claim{position:absolute;inset:0;display:grid;place-items:center;text-align:center;opacity:0;font:700 clamp(30px,5vw,64px)/1.1 'Barlow Condensed';text-transform:uppercase;text-shadow:0 4px 30px #000}
+/* roles */
+.role{height:420vh;position:relative}
+.role .st{display:grid;grid-template-columns:1fr 1fr;align-items:center;background:radial-gradient(circle at 25% 60%,#3a1a6a55,transparent 55%),var(--bg)}
+.fig{height:100%;display:flex;align-items:flex-end;justify-content:center;position:relative}
+.fig svg{height:88%;filter:drop-shadow(0 0 40px var(--glow))}
+.fig:after{content:"";position:absolute;left:0;right:0;bottom:0;height:35%;background:linear-gradient(transparent,var(--bg))}
+.rc{padding:0 6vw 0 2vw;max-width:640px}
+.rc h2{font:700 clamp(38px,5vw,68px)/1 'Barlow Condensed';text-transform:uppercase}
+.rc .s{color:var(--mut);margin:8px 0 26px}
+.tl{display:flex;align-items:center;margin-bottom:26px}.tl i{width:11px;height:11px;border:1px solid var(--p2);transform:rotate(45deg);flex:none;transition:.3s}.tl i.on{background:var(--p2);box-shadow:0 0 12px var(--p2)}.tl b{flex:1;height:1px;background:var(--line)}
+.num{font:700 90px/1 'Barlow Condensed';color:var(--p2)}.rc h3{font:700 32px 'Barlow Condensed';text-transform:uppercase}.rc p.d{color:var(--mut);min-height:52px;margin-bottom:22px}
+.stp{min-height:210px}.num,.rc h3{overflow:hidden}.num span,.rc h3 span{display:inline-block;animation:up .65s cubic-bezier(.2,.8,.2,1) both}.rc h3 span{animation-delay:.08s}.d span{display:block;animation:fd .8s .25s both}@keyframes up{from{transform:translateY(110%)}to{transform:none}}@keyframes fd{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}.fig svg{will-change:transform;transition:transform .15s linear}.tl b{background:linear-gradient(90deg,var(--p2) var(--f,0%),var(--line) var(--f,0%))!important;height:2px!important;box-shadow:0 0 8px var(--glow)}.fig{overflow:hidden}.rc h2,.rc .s{animation:fd .9s both}
+/* showcase */
+.sh{padding:110px 6vw;display:grid;grid-template-columns:1.1fr 1fr;gap:24px;max-width:1300px;margin:auto}
+.pn{background:linear-gradient(160deg,var(--card),#0d0816);border:1px solid var(--line);padding:34px;min-height:430px;display:flex;flex-direction:column}
+.pn .ic{width:130px;height:130px;border-radius:50%;border:10px solid var(--p);box-shadow:0 0 50px var(--glow),inset 0 0 30px var(--glow);margin:0 auto 26px}
+.tg{color:var(--p2);font:600 13px 'Barlow Condensed';letter-spacing:2px;text-transform:uppercase}
+.pn h3{font:700 34px 'Barlow Condensed';text-transform:uppercase;margin:4px 0 8px}.pn p{color:var(--mut);margin-bottom:16px}
+.tabs{display:flex;justify-content:space-between;margin-top:auto;border-top:1px solid var(--line);padding-top:14px;gap:6px}
+.tabs button{background:none;border:0;border-top:2px solid transparent;margin-top:-16px;padding-top:12px;color:#7d6ea0;font:600 13px 'Barlow Condensed';letter-spacing:1.5px;text-transform:uppercase;cursor:pointer}.tabs .on{color:var(--p2);border-color:var(--p2)}
+.vid{background:radial-gradient(circle at 30% 70%,#4a22a0,transparent 60%),#0b0716;border:1px solid var(--line);padding:34px;display:flex;flex-direction:column;justify-content:flex-end;position:relative}
+.play{position:absolute;top:36%;left:50%;width:70px;height:70px;margin:-35px;border-radius:50%;border:2px solid var(--p2);display:grid;place-items:center;color:var(--p2);font-size:24px}
+.vid h3{font:700 30px/1.1 'Barlow Condensed';text-transform:uppercase}
+/* guide */
+.gd{padding:70px 6vw;max-width:1200px;margin:auto}.gd h2,.cm h2{font:700 clamp(34px,5vw,56px) 'Barlow Condensed';text-transform:uppercase;margin:4px 0}
+.g3{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:18px;margin-top:30px}
+.g{background:var(--card);border:1px solid var(--line);padding:26px}.g .n{font:700 46px 'Barlow Condensed';color:var(--p)}.g h3{font:700 24px 'Barlow Condensed';text-transform:uppercase}.g p{color:var(--mut);font-size:14px;margin:4px 0 16px}
+.soc{display:flex;gap:14px;flex-wrap:wrap;margin-top:24px}.soc a{border:1px solid var(--line);background:var(--card);padding:12px 24px;font:600 18px 'Barlow Condensed';letter-spacing:1px;text-transform:uppercase}.soc a:hover{border-color:var(--p2)}
+/* tape */
+.tp{position:relative;height:300px;overflow:hidden;margin:40px 0 10px}
+.band{position:absolute;left:-5%;width:110%;background:linear-gradient(#c9a0ff,#8b3dff);color:#1a0a33;font:700 26px 'Barlow Condensed';letter-spacing:2px;text-transform:uppercase;padding:10px 0;white-space:nowrap;overflow:hidden;box-shadow:0 10px 30px #0008}
+.band div{display:inline-block;animation:mq 25s linear infinite}.band.b2{background:linear-gradient(#f4ecff,#cdb8ee);color:#4a2b80;font-style:italic;top:140px;transform:rotate(5deg)}.band.b1{top:110px;transform:rotate(-4deg)}.band.b2 div{animation-direction:reverse}
+@keyframes mq{to{transform:translateX(-50%)}}
+.eye{position:absolute;left:50%;top:50%;width:120px;height:70px;margin:-45px -60px;border:8px solid var(--p2);border-radius:50% 0;background:radial-gradient(circle,#fff 0 12%,var(--p) 13% 40%,#1a0a33 41%);z-index:3;box-shadow:0 0 40px var(--glow)}
+.cm{text-align:center;max-width:900px;margin:0 auto;padding:30px 20px 60px}.cm h2 span{color:#4b3d6b}
+/* faq */
+.fq{display:grid;grid-template-columns:1fr minmax(0,620px) 1fr;align-items:end;padding:0 0 60px}
+.fq .f svg{width:100%;max-width:300px;filter:drop-shadow(0 0 30px var(--glow));opacity:.9}.fq .f:last-child{text-align:right}
+details{background:var(--card);border:1px solid var(--line);padding:16px 22px;margin-bottom:10px}summary{cursor:pointer;font:600 19px 'Barlow Condensed';letter-spacing:1px;text-transform:uppercase;list-style:none}summary:after{content:"+";float:right;color:var(--p2)}details[open] summary:after{content:"–"}details p{color:var(--mut);margin-top:10px;font-size:15px}
+.nf{text-align:center;margin:40px 0 20px}.nf h3{font:700 36px 'Barlow Condensed';text-transform:uppercase}.nf p{color:var(--mut);margin:6px 0 18px}
+/* footer */
+footer{border-top:1px solid var(--line);padding:50px 6vw 20px;position:relative;overflow:hidden}
+.fg{display:grid;grid-template-columns:2fr 1fr 1fr 1fr 1.3fr;gap:30px;max-width:1300px;margin:auto}
+footer h4{color:var(--p2);font:600 13px 'Barlow Condensed';letter-spacing:2px;text-transform:uppercase;margin-bottom:10px}footer li{list-style:none;color:var(--mut);font-size:14px;margin-bottom:6px}footer p{color:var(--mut);font-size:14px;margin:10px 0}
+.rd{border:1px solid var(--line);background:var(--card);padding:18px}.rd h4+b{font:700 24px 'Barlow Condensed';text-transform:uppercase;display:block;margin-bottom:10px}
+.wm{font:400 22vw/1 'Archivo Black';color:#ffffff08;text-align:center;margin-top:20px;-webkit-text-stroke:1px #8b3dff30}
+.cp{display:flex;justify-content:space-between;color:var(--mut);font-size:12px;flex-wrap:wrap;gap:8px}
+@media(max-width:800px){.links{display:none}.role .st{grid-template-columns:1fr;align-content:end}.fig{position:absolute;inset:0;opacity:.35}.rc{position:relative;padding:0 24px 40px}.sh,.fg{grid-template-columns:1fr}.fq{grid-template-columns:1fr;padding:0 16px}.fq .f{display:none}.big{font-size:17vw}nav{padding:0 16px}}
+</style></head><body>
+<header><nav><a class="logo" href="#hero"><i></i>ZYROZWR</a>
+<div class="links"><a href="#showcase">Donații</a><a href="#guide">Descarcă</a><a href="#">Forum</a><a href="#roles">Despre</a><a href="#">Wiki</a><a href="#">Aplică</a></div>
+<a class="btn" href="fivem://connect/play.zyrozwr.ro">Conectează-te</a></nav></header>
+
+<section id="hero"><div class="st"><div id="scene"></div>
+<div class="mask"><div class="big" id="b1">ZYROZWR</div></div>
+<div class="ol"><div class="big" id="b2">ZYROZWR</div></div>
+<div class="hc" id="hc"><p>Nimic nu e ce <em>pare</em>.</p><div class="row"><a class="btn" href="#guide">▶ Joacă acum</a><span class="ip">IP <b>play.zyrozwr.ro</b><button onclick="navigator.clipboard&&navigator.clipboard.writeText('play.zyrozwr.ro');this.textContent='Copiat!'">⧉ Copiază</button></span></div></div>
+<div class="sc" id="sc">Derulează ca să intri<span></span></div>
+<div id="claim"><div>Orașul e o iluzie.<br>Poveștile sunt <em>reale</em>.</div></div>
+</div></section>
+
+<div id="roles"></div>
+
+<section class="sh" id="showcase"><div class="pn"><div class="ic"></div><span class="tg" id="pt"></span><h3 id="ph"></h3><p id="pp"></p><a class="btn o" style="align-self:flex-start;margin-bottom:24px" href="#">Citește în wiki →</a><div class="tabs" id="tabs"></div></div>
+<div class="vid"><div class="play">▶</div><span class="tg">Ultimul video</span><h3>Vezi cel mai recent video cu noutățile serverului</h3><span class="tg" style="color:var(--mut)">Pe TikTok</span></div></section>
+
+<section class="gd" id="guide"><span class="tg">Primii pași</span><h2>Cum încep să joc?</h2><p style="color:var(--mut)">Trei pași și ești în oraș.</p>
+<div class="g3"><div class="g"><div class="n">01</div><h3>Cumpără GTA V</h3><p>Dacă nu ai deja o versiune licențiată.</p><a class="btn o" href="https://store.steampowered.com/app/271590">Cumpără</a></div>
+<div class="g"><div class="n">02</div><h3>Descarcă FiveM</h3><p>Clientul descarcă automat fișierele serverului.</p><a class="btn o" href="https://fivem.net/">Descarcă</a></div>
+<div class="g"><div class="n">03</div><h3>Intră pe server</h3><p>Caută Zyrozwr în FiveM sau apasă F8.</p><a class="btn" href="fivem://connect/play.zyrozwr.ro">Conectează-te</a></div></div>
+<h2 style="margin-top:60px">Rămâi în mișcare cu noi</h2><div class="soc"><a href="#">Discord</a><a href="#">TikTok</a><a href="#">YouTube</a><a href="#">Instagram</a></div></section>
+
+<div class="tp"><div class="band b1"><div id="t1"></div></div><div class="band b2"><div id="t2"></div></div><div class="eye"></div></div>
+<div class="cm"><span class="tg">Întrebări frecvente</span><h2>Orice întrebare are un răspuns. Tu întrebi, <em>comunitatea răspunde</em>, <span>iar orașul te așteaptă.</span></h2></div>
+
+<div class="fq"><div class="f" id="fl"></div><div><div id="fa"></div><div class="nf"><h3>Nu ți-ai găsit <em>răspunsul</em>?</h3><p>Scrie-ne pe Discord: echipa de suport răspunde zilnic.</p><div class="row" style="gap:12px"><a class="btn" href="#">Întreabă pe Discord</a><a class="btn o" href="#">Deschide wiki-ul →</a></div></div></div><div class="f" id="fr"></div></div>
+
+<footer><div class="fg"><div><a class="logo" href="#hero"><i></i>ZYROZWR</a><p>Server românesc de roleplay pe FiveM. Tu alegi cine devii, cu cine lucrezi și pe cine urmezi.</p><p class="ip">Conectare <b>play.zyrozwr.ro</b></p></div>
+<div><h4>Pentru jucători</h4><ul><li>Donații</li><li>Începe să joci</li><li>Aplică în staff</li><li>Forum</li></ul></div>
+<div><h4>Informații</h4><ul><li>Regulament</li><li>Politica de confidențialitate</li></ul></div>
+<div><h4>Contact</h4><ul><li>Suport pe Discord</li><li>contact@zyrozwr.ro</li></ul></div>
+<div class="rd"><h4>Gata de joc?</h4><b>Orașul te <em>așteaptă</em></b><a class="btn" href="fivem://connect/play.zyrozwr.ro">Conectează-te</a><p style="margin-bottom:0">● Toate sistemele funcționează</p></div></div>
+<div class="wm">ZYROZWR</div>
+<div class="cp"><span>© 2026 Zyrozwr. Toate drepturile rezervate.</span><span>Nu suntem afiliați cu Rockstar Games, Take-Two Interactive sau Cfx.re.</span></div></footer>
+
+<script>
+var $=function(i){return document.getElementById(i)},cl=function(v){return Math.min(1,Math.max(0,v))};
+function prog(el){var r=el.getBoundingClientRect();return cl(-r.top/(r.height-innerHeight))}
+// city scene
+(function(){var s='<svg viewBox="0 0 1000 600" preserveAspectRatio="xMidYMax slice"><defs><linearGradient id="g" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1a0d33"/><stop offset="1" stop-color="#0a0614"/></linearGradient></defs>',x=0,r=7;function R(){r=(r*9301+49297)%233280;return r/233280}
+while(x<1000){var w=40+R()*70,h=150+R()*300;s+='<rect x="'+x+'" y="'+(360-h)+'" width="'+w+'" height="'+h+'" fill="url(#g)"/>';for(var i=0;i<26;i++)if(R()>.55)s+='<rect x="'+(x+6+R()*(w-14))+'" y="'+(360-h+10+R()*(h-20))+'" width="4" height="5" fill="#d8b4ff" opacity="'+(.3+R()*.7)+'"/>';x+=w+4}
+for(i=0;i<9;i++){var px=60+i*115;s+='<path d="M'+px+' 470V350" stroke="#05030a" stroke-width="6"/><path d="M'+px+' 350q-30-10-45 10M'+px+' 350q30-10 45 10M'+px+' 350q-10-30-35-30M'+px+' 350q10-30 35-30" stroke="#05030a" stroke-width="5" fill="none"/>'}
+s+='<rect y="360" width="1000" height="240" fill="#09060f"/><path d="M450 600L490 360h20l40 240z" fill="#1a0d33"/>';for(i=0;i<40;i++)s+='<ellipse cx="'+(R()*1000)+'" cy="'+(380+R()*200)+'" rx="'+(2+R()*10)+'" ry="1.5" fill="#b57bff" opacity="'+(.1+R()*.35)+'"/>';$('scene').innerHTML=s+'</svg>'})();
+// roles
+var roles=[["Gangster de","cartier","Strada nu iartă. Dar nu uită cine i-a fost loial.",[["Fără nume","Îți faci personajul și intri în cartier. Aici nu te știe nimeni. Încă."],["Bani mărunți","Transporturi, datorii, mici favoruri. Fiecare contact e o ușă spre lumea gri."],["Ochii găștii","Joci scenele corect și o gașcă începe să aibă încredere în tine."],["Invitația","Aplici pe Discord sau te cheamă ei, direct în joc. De-acum ești de-al lor."],["Vârful","Urci în ierarhie: teritorii, jafuri, piața neagră. Tot orașul știe cine ești."]],0],
+["Omul","legii","Toți fug când aud sirenele. Tu fugi spre ele.",[["Cazier curat","Îți faci un personaj fără trecut. Nicio pată, nicio problemă cu legea."],["Recrutarea","Poliția anunță recrutări pe Discord. Tu depui primul dosarul."],["Academia","Treci de interviu, apoi înveți procedurile serverului, una câte una."],["Prima tură","Ieși în patrulă ca cadet, lângă un ofițer care a văzut de toate."],["Insigna","Urci în grad: ofițer, detectiv sau forțe speciale. Restul îl scrii tu."]],1]];
+var fig=function(c){return '<svg viewBox="0 0 200 300"><defs><linearGradient id="f'+c+'" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7a3df0"/><stop offset="1" stop-color="#1a0d33"/></linearGradient></defs><path d="M100 20c-25 0-40 18-40 40 0 14 6 24 14 31-40 10-62 40-62 90v119h176V181c0-50-22-80-62-90 8-7 14-17 14-31 0-22-15-40-40-40z" fill="url(#f'+c+')"/>'+(c?'<path d="M55 48q45-45 90 0v12H55z" fill="#2a1450"/><path d="M92 20h16v10H92z" fill="#b57bff"/>':'<path d="M62 150q38 40 76 0" stroke="#b57bff" stroke-width="5" fill="none" stroke-dasharray="3 6"/>')+'</svg>'};
+var RS=[];roles.forEach(function(r,k){var d=document.createElement('section');d.className='role';d.innerHTML='<div class="st"><div class="fig">'+fig(r[4])+'</div><div class="rc"><h2>'+r[0]+' <em>'+r[1]+'</em></h2><div class="s">'+r[2]+'</div><div class="tl">'+r[3].map(function(_,i){return(i?'<b></b>':'')+'<i></i>'}).join('')+'</div><div class="stp"><div class="num"></div><h3></h3><p class="d"></p></div><a class="btn" href="#guide">Începe drumul</a></div></div>';$('roles').appendChild(d);RS.push({e:d,d:r[3],a:-1})});
+function upd(){var p=prog($('hero')),z=1+Math.pow(p,2.4)*70;['b1','b2'].forEach(function(i){$(i).style.transform='scale('+z+')';$(i).style.transformOrigin='50% 50%'});
+$('b2').style.opacity=cl(1-(p-.2)*5);document.querySelector('.mask').style.opacity=cl(1-(p-.45)*6);$('hc').style.opacity=cl(1-p*6);$('sc').style.opacity=cl(1-p*8);$('claim').style.opacity=cl((p-.72)*6)*cl((1-p)*30+.0);
+RS.forEach(function(R){var e=R.e,q=prog(e),t=cl(q/.8)*4,n=Math.min(4,Math.floor(t+.2));e.querySelector('.fig svg').style.transform='translateX('+(-5+q*10)+'%) scale('+(1.03+q*.22)+')';e.querySelectorAll('.tl b').forEach(function(b,j){b.style.setProperty('--f',cl(t-j)*100+'%')});e.querySelectorAll('.tl i').forEach(function(i,j){i.className=t>=j-.05?'on':''});if(n!==R.a){R.a=n;e.querySelector('.num').innerHTML='<span>0'+(n+1)+'</span>';e.querySelector('h3').innerHTML='<span>'+R.d[n][0]+'</span>';e.querySelector('.d').innerHTML='<span>'+R.d[n][1]+'</span>'}})}
+addEventListener('scroll',upd,{passive:true});addEventListener('resize',upd);upd();
+// showcase
+var T=[["Economie","Economie realistă","Piață dinamică, afaceri ale jucătorilor, bancă și investiții care contează. Fiecare leu are o poveste."],["Cariere","Joburi & cariere","Peste 20 de joburi cu progresie reală, de la taxi la medic, avocat sau polițist."],["Ilegal","Facțiuni & teritorii","Găști, carteluri, războaie de teritoriu, heist-uri elaborate și o piață neagră vie."],["Garaj","Vehicule custom","Sute de mașini cu handling realist, tuning detaliat și curse ilegale nocturne."],["Proprietăți","Case & afaceri","Case, apartamente și sedii de business pe care le cumperi, decorezi și împarți cu prietenii."]];
+$('tabs').innerHTML=T.map(function(t,i){return '<button data-i="'+i+'">'+t[0]+'</button>'}).join('');
+function tab(i){$('pt').textContent=T[i][0];$('ph').textContent=T[i][1];$('pp').textContent=T[i][2];document.querySelectorAll('#tabs button').forEach(function(b,j){b.className=i==j?'on':''})}
+$('tabs').onclick=function(e){if(e.target.dataset.i)tab(+e.target.dataset.i)};tab(3);
+// tape + faq
+var tx='';['Începători','Conectare','Joburi','Regulament','Prietenie','Evenimente','Ajutor','Comunitate'].forEach(function(w){tx+=w+' ◆ '});var tb='';['Întrebări frecvente','Conectare cu F8','Suport zilnic','Regulament','Wiki complet','Ticket pe Discord','Primul job'].forEach(function(w){tb+=w+' ◆ '});
+$('t1').textContent=(tb+tb+tb+tb);$('t2').textContent=(tx+tx+tx+tx);
+var F=[["Ce este roleplay-ul în GTA V?","O lume virtuală în care interpretezi un rol, respecți regulile și interacționezi ca în viața reală."],["Cum încep să joc pe Zyrozwr?","Ai nevoie de GTA V licențiat și de FiveM. Cauți „Zyrozwr” în listă sau te conectezi cu F8."],["Ce face un începător pe server?","Quest-ul de început te învață bazele: primul job, primul salariu, prima mașină."],["Unde găsesc ghiduri și wiki?","Pe pagina Wiki: regulament, ghid de conectare și informații despre facțiuni."],["Unde găsesc regulamentul?","În Wiki, la secțiunea Regulament. Este obligatoriu de citit înainte să intri."],["Nu te poți conecta?","Deschide un ticket pe Discord. Echipa de suport te ajută pas cu pas."]];
+$('fa').innerHTML=F.map(function(f,i){return '<details><summary>0'+(i+1)+' '+f[0]+'</summary><p>'+f[1]+'</p></details>'}).join('');$('fl').innerHTML=fig(0).replace(/id="f0"|#f0/g,function(m){return m[0]=='#'?'#fa0':'id="fa0"'});$('fr').innerHTML=fig(1).replace(/id="f1"|#f1/g,function(m){return m[0]=='#'?'#fb1':'id="fb1"'});
+</script></body></html>
